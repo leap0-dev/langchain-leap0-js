@@ -120,6 +120,39 @@ describe("Leap0Sandbox", () => {
       });
       await s.close();
     });
+
+    it("passes timeout to process.execute in seconds (Leap0 API unit)", async () => {
+      mockSandbox.process.execute.mockResolvedValueOnce({
+        stdout: "",
+        stderr: "",
+        exitCode: 0,
+      });
+      const s = await Leap0Sandbox.create({
+        leap0Config: {},
+        commandTimeoutSeconds: 90,
+      });
+      await s.execute("true");
+      expect(mockSandbox.process.execute).toHaveBeenCalledWith({
+        command: "true",
+        timeout: 90,
+      });
+      await s.close();
+    });
+
+    it("defaults command timeout to 30 minutes in seconds", async () => {
+      mockSandbox.process.execute.mockResolvedValueOnce({
+        stdout: "",
+        stderr: "",
+        exitCode: 0,
+      });
+      const s = await Leap0Sandbox.create({ leap0Config: {} });
+      await s.execute("true");
+      expect(mockSandbox.process.execute).toHaveBeenCalledWith({
+        command: "true",
+        timeout: 30 * 60,
+      });
+      await s.close();
+    });
   });
 
   describe("uploadFiles", () => {

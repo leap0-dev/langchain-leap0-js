@@ -56,7 +56,7 @@ export class Leap0Sandbox extends BaseSandbox {
   /** True only when this instance created the sandbox via {@link initialize} / {@link Leap0Sandbox.create}. */
   #ownsSandbox = false;
   #ownsClient = false;
-  #commandTimeoutMs: number;
+  #commandTimeoutSeconds: number;
   #pending: Omit<Leap0SandboxOptions, "client" | "sandbox">;
   #tempId: string;
 
@@ -85,8 +85,7 @@ export class Leap0Sandbox extends BaseSandbox {
     super();
     const { client, sandbox, ownClient, ...pending } = options;
     this.#pending = pending;
-    this.#commandTimeoutMs =
-      (options.commandTimeoutSeconds ?? 30 * 60) * 1000;
+    this.#commandTimeoutSeconds = options.commandTimeoutSeconds ?? 30 * 60;
     this.#tempId = `leap0-sandbox-${Date.now()}`;
 
     if (client !== undefined && sandbox !== undefined) {
@@ -252,7 +251,7 @@ export class Leap0Sandbox extends BaseSandbox {
     try {
       const result = await box.process.execute({
         command,
-        timeout: this.#commandTimeoutMs,
+        timeout: this.#commandTimeoutSeconds,
       });
       let output = result.stdout;
       if (result.stderr) {

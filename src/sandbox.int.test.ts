@@ -27,7 +27,7 @@ function templateName(): string {
 function createParams() {
   return {
     templateName: templateName(),
-    timeoutMin: 60,
+    timeout: 60 * 60,
   } as const;
 }
 
