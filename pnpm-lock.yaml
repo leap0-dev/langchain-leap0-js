@@ -36,8 +36,8 @@ importers:
         specifier: ^17.2.3
         version: 17.4.1
       leap0:
-        specifier: ^0.3.1
-        version: 0.3.1
+        specifier: ^0.5.0
+        version: 0.5.0
       tsdown:
         specifier: ^0.21.4
         version: 0.21.7(@emnapi/core@1.9.2)(@emnapi/runtime@1.9.2)(typescript@5.9.3)
@@ -948,8 +948,8 @@ packages:
       ws:
         optional: true
 
-  leap0@0.3.1:
-    resolution: {integrity: sha512-a+2Yq+/bPmlSJvWO3/9hpGk3/vxLfme24N9ApytDCvYlFw5zkp7+bR75tDacDGo7WySyJ/ID8IGdGh7O88xLWQ==}
+  leap0@0.5.0:
+    resolution: {integrity: sha512-1SIwd07xTeS8iipEZpv/1+bXhu03RB5UBJmBHOcpvupnZ7BCjRgoiO+BW/BQEivlxy6z7daJaZCHZhuKHHSuig==}
     engines: {node: '>=20.6.0'}
 
   lightningcss-android-arm64@1.32.0:
@@ -2135,7 +2135,7 @@ snapshots:
       '@opentelemetry/sdk-trace-base': 2.6.1(@opentelemetry/api@1.9.1)
       openai: 6.34.0(zod@4.3.6)
 
-  leap0@0.3.1:
+  leap0@0.5.0:
     dependencies:
       '@opentelemetry/api': 1.9.1
       '@opentelemetry/exporter-metrics-otlp-http': 0.214.0(@opentelemetry/api@1.9.1)

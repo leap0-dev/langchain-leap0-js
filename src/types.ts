@@ -29,10 +29,11 @@ export interface Leap0SandboxOptions {
   leap0Config?: Leap0Config;
   /**
    * Arguments for `client.sandboxes.create()` during {@link Leap0Sandbox.initialize}.
+   *
    */
   createParams?: CreateSandboxParams;
   /**
-   * Default command timeout in seconds (mapped to the Leap0 process API as milliseconds).
+   * Max wall-clock time for a single `execute()` shell command, in **seconds**.
    * @default 1800 (30 minutes)
    */
   commandTimeoutSeconds?: number;
